@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dhruva Drapes</title>
+
+
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    
+
+    <style>
+        .banner {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            background: url("{% static 'images/banner.jpg' %}") no-repeat center center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+        h1{
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav>
+        <div class="logo">Dhruva Drapes</div>
+        <ul>
+            <li class="dropdown">
+                <a href="#">Products ▼</a>
+                <div class="dropdown-content">
+                    {% for category in categories %}
+                    <a href="{% url 'shop_subcategories' category.id %}">{{ category.name }}</a>
+                    {% endfor %}
+                </div>
+            </li>
+            
+            <li>
+                <form method="GET" action="{% url 'search' %}" class="search-form">
+                    <input type="text" name="q" placeholder="Search products..." value="{{ request.GET.q }}">
+                    <button type="submit">Search</button>
+                </form>
+            </li>
+            {% if request.session.user_id %}
+            <li><a href="{% url 'user_logout' %}">Logout</a></li>
+            <li><a href="{% url 'cart' %}">Cart</a></li>
+            <li><a href="{% url 'user_dashboard' %}">Dashboard</a></li>
+            {% else %}
+            <li><a href="{% url 'userlogin' %}">Login</a></li>
+            <li><a href="{% url 'userregister' %}">Register</a></li>
+            {% endif %}
+            <!-- <li><a href="{% url 'contact' %}">Contact</a></li> -->
+        </ul>
+    </nav>
+
+
+    <!-- Banner -->
+    <div class="banner">
+
+
+    </div>
+    <h1 class="welcome-title">Welcome to Dhruva Drapes</h1>
+    <div class="section-divider"></div>
+
+
+    <!-- About Us -->
+    <section class="about-section">
+        <h1>About Us</h1>
+        <p>
+            Dhruva Drapes is a fashion brand that specializes in creating elegant and trendy clothing for women.
+            Our collection of sarees, kurtis, and co-ords is designed to reflect the latest trends and styles,
+            while also offering a range of comfortable and stylish options for everyday wear.
+        </p>
+    </section>
+    <div class="section-divider"></div>
+
+    <!-- Why Choose Us -->
+    <section class="why-choose-section">
+        <h1>Why Choose Us</h1>
+        <ul class="why-list">
+            <li>Unique and trendy designs</li>
+            <li>Comfortable and stylish clothing</li>
+            <li>Quality materials and craftsmanship</li>
+            <li>Customer service and support</li>
+        </ul>
+    </section>
+
+
+    <div class="section-divider"></div>
+
+    <!-- Latest Arrivals -->
+    <h1>Our Products</h1>
+    <div class="latest-arrivals">
+        {% for category in categories %}
+        
+        <div class="card">
+            <!-- <img src="" alt="Product 3"> -->
+            <h3>{{category.name}}</h3>
+            <a href="{% url 'shop_subcategories' category.id %}">View Details</a>
+        </div>
+        {% endfor %}
+    </div>
+    <div class="section-divider"></div>
+    <footer class="footer">
+        <p>© 2025 Dhruva Drapes | Crafted with love in South India 🪔</p>
+    </footer>
+
+
+</body>
+
+</html>

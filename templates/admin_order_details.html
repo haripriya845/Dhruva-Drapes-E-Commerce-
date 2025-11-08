@@ -1,0 +1,96 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invoice #{{ order.id }}</title>
+    <link rel="stylesheet" href="{% static 'css/order_details.css' %}">
+    <style>
+        .back-btn {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            padding: 10px 20px;
+            background-color: #007bff;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <a href=" {% url 'admin_orders' %}" class="back-btn">Back to Orders</a>
+    <div class="invoice-container">
+        <header class="invoice-header">
+            <div class="shop-info">
+                <h1>🛍️ Dhruva Drapes</h1>
+                <p>www.dhruvadrapes.in | +91-98765-43210</p>
+            </div>
+            <div class="invoice-info">
+                <h2>Invoice</h2>
+                <p><strong>Order ID:</strong> #{{ order.id }}</p>
+                <p><strong>Date:</strong> {{ order.ordered_at|date:"d M Y, h:i A" }}</p>
+                <p><strong>Status:</strong> {{ order.status }}</p>
+            </div>
+        </header>
+
+        <hr>
+
+        <section class="billing-info">
+            <div>
+                <h3>Billing To:</h3>
+                <p>{{ order.user.name }}</p>
+                <p>{{ order.address.address }}</p>
+                <p>{{ order.address.city }}, {{ order.address.state }} - {{ order.address.pincode }}</p>
+                <p>{{ order.address.country }}</p>
+            </div>
+        </section>
+
+        <section class="order-items">
+            <h3>Order Summary</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Qty</th>
+                        <th>Price</th>
+                        <th>Total</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in order_items %}
+                    <tr>
+                        <td>{{ item.product.name }}</td>
+                        <td>{{ item.quantity }}</td>
+                        <td>₹{{ item.price }}</td>
+                        <td>₹{{ item.total }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <td colspan="3" class="right">Subtotal:</td>
+                        <td>₹{{ order.total_price }}</td>
+                    </tr>
+                    <tr>
+                        <td colspan="3" class="right">Delivery:</td>
+                        <td>Free</td>
+                    </tr>
+                    <tr class="grand-total">
+                        <td colspan="3" class="right"><strong>Grand Total:</strong></td>
+                        <td><strong>₹{{ order.total_price }}</strong></td>
+                    </tr>
+                </tfoot>
+            </table>
+        </section>
+
+        <section class="footer-note">
+            <p>Thank you for shopping with <strong>Dhruva Drapes</strong>!</p>
+            <p>Your order will be processed soon. For support, contact <a href="#">support@dhruvadrapes.in</a></p>
+        </section>
+
+        <button class="print-btn" onclick="window.print()">🧾 Print Invoice</button>
+    </div>
+</body>
+</html>

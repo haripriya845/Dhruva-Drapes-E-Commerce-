@@ -1,0 +1,59 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Orders</title>
+  <link rel="stylesheet" href="{% static 'css/user_orders.css' %}">
+</head>
+<body>
+
+  <div class="sidebar">
+    <h2>User Panel</h2>
+    <a href="{% url 'user_dashboard' %}">🏠 Dashboard</a>
+    <a href="{% url 'profile_view' %}">👤 Profile</a>
+    <a href="{% url 'user_orders' %}" class="active">🛒 Orders</a>
+    <a href="{% url 'user_logout' %}">🚪 Logout</a>
+  </div>
+
+  <div class="main-content">
+    <h1>My Orders</h1>
+
+    {% if orders %}
+    <table>
+      <thead>
+        <tr>
+          <th>Order ID</th>
+          <th>Date</th>
+          <th>Shipping Address</th>
+          <th>Total Price</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for order in orders %}
+        <tr>
+          <td>#{{ order.id }}</td>
+          <td>{{ order.ordered_at|date:"M d, Y h:i A" }}</td>
+          <td>
+            {{ order.address.address_line }}, {{ order.address.city }}<br>
+            {{ order.address.state }} - {{ order.address.pincode }}
+          </td>
+          <td>₹{{ order.total_price }}</td>
+          <td><span class="status {{ order.status }}">{{ order.status }}</span></td>
+          <td>
+            <a href="{% url 'order_details' order.id %}" class="view-btn">View</a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+      <p class="no-orders">No orders found yet.</p>
+    {% endif %}
+  </div>
+
+</body>
+</html>

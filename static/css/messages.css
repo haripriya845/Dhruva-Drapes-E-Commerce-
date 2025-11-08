@@ -1,0 +1,40 @@
+.message-container {
+  position: fixed;
+  top: 90px;
+  right: 20px;
+  z-index: 9999;
+  width: 300px;
+}
+
+.alert {
+  padding: 12px 15px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  font-weight: 500;
+  color: #fff;
+  animation: fadeInOut 4s ease forwards;
+}
+
+.alert.success {
+  background-color: #28a745;
+}
+
+.alert.error {
+  background-color: #dc3545;
+}
+
+.alert.warning {
+  background-color: #ffc107;
+  color: #000;
+}
+
+.alert.info {
+  background-color: #17a2b8;
+}
+
+@keyframes fadeInOut {
+  0% { opacity: 0; transform: translateY(-10px); }
+  10% { opacity: 1; transform: translateY(0); }
+  90% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-10px); }
+}

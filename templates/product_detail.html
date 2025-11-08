@@ -1,0 +1,97 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>{{ product.name }} - Dhruva Drapes</title>
+  <link rel="stylesheet" href="{% static 'css/product_detail.css' %}">
+  <link rel="stylesheet" href="{% static 'css/messages.css' %}">
+
+
+</head>
+<style>
+  /* Navbar (same theme as index) */
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 60px;
+    background: rgba(255, 236, 240, 0.25);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+    z-index: 10;
+  }
+
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: #a71d44;
+  }
+
+  nav ul {
+    display: flex;
+    gap: 30px;
+    list-style: none;
+  }
+
+  nav ul li a {
+    text-decoration: none;
+    color: #a71d44;
+    font-weight: 500;
+    position: relative;
+    transition: color 0.3s ease;
+  }
+
+  nav ul li a:hover {
+    color: #c94668;
+  }
+</style>
+
+<body>
+  <nav>
+    <div class="logo">Dhruva Drapes</div>
+    <ul>
+      <li><a href="{% url 'index' %}">Home</a></li>
+    </ul>
+  </nav>
+  <div class="product-container">
+    <div class="product-image">
+      <img src="{{ product.image.url }}" alt="{{ product.name }}">
+    </div>
+
+    <div class="product-details">
+      <h2>{{ product.name }}</h2>
+      <p>{{ product.description }}</p>
+      <p class="price">₹{{ product.price }}</p>
+      <p class="pub-date">Published on: {{ product.pub_date }}</p>
+
+      <div class="buttons">
+        <a href="{% url 'add_to_cart' product.id %}" class="addToCart" data-name="{{ product.name }}"
+          data-price="{{ product.price }}" data-image="{{ product.image.url }}">🛒 Add to Cart</a>
+
+        <a href="{%url 'checkout'%}">💳 Buy Now</a>
+      </div>
+
+    </div>
+  </div>
+  {% if messages %}
+  <div class="message-container">
+    {% for message in messages %}
+      <div class="alert {{ message.tags }}">
+        {{ message }}
+      </div>
+    {% endfor %}
+  </div>
+{% endif %}
+
+  <script src="{% static 'js/cart.js' %}"></script>
+
+</body>
+
+</html>

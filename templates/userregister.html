@@ -1,0 +1,67 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Register</title>
+  <link rel="stylesheet" href="{% static 'css/register.css' %}">
+  <link rel="stylesheet" href="{% static 'css/messages.css' %}">
+</head>
+
+<body>
+  <nav>
+    <div class="logo">Dhruva Drapes</div>
+    <ul>
+      <li><a href="{% url 'index' %}">Home</a></li>
+    </ul>
+  </nav>
+  
+  <div class="register-container">
+    <form class="register-form" id="registerForm" action="{% url 'user_register' %}" method="post" novalidate>
+      {% csrf_token %}
+      <h2>Create Account</h2>
+
+      <div class="input-group">
+        <input type="text" name="name" id="name" placeholder="Full Name" required />
+      </div>
+
+      <div class="input-group">
+        <input type="text" name="username" id="username" placeholder="Username" required />
+      </div>
+
+      <div class="input-group">
+        <input type="email" name="email" id="email" placeholder="Email" required />
+      </div>
+
+      <div class="input-group">
+        <input type="tel" name="phone" id="phone" placeholder="Phone (10 digits)" required />
+      </div>
+
+      <div class="input-group">
+        <input type="password" name="password" id="password" placeholder="Password (min 6 chars)" required />
+      </div>
+
+      <p id="error-msg" class="error-msg"></p>
+
+      <button type="submit" class="btn-register">Register</button>
+
+      <p class="register-link">
+        Already have an account? <a href="{% url 'userlogin' %}">Login</a>
+      </p>
+    </form>
+  </div>
+{% if messages %}
+  <div class="message-container">
+    {% for message in messages %}
+      <div class="alert {{ message.tags }}">
+        {{ message }}
+      </div>
+    {% endfor %}
+  </div>
+{% endif %}
+  <script src="{% static 'js/register.js' %}"></script>
+</body>
+
+</html>

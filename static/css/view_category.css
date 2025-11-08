@@ -1,0 +1,241 @@
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  display: flex;
+  background: #f8fafc;
+  color: #222;
+  min-height: 100vh;
+}
+
+/* SIDEBAR (same as dashboard) */
+.sidebar {
+  width: 240px;
+  background: #1f2937;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 25px 0;
+  position: fixed;
+  height: 100vh;
+  box-shadow: 3px 0 10px rgba(0,0,0,0.15);
+}
+
+.logo {
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.logo h2 {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.logo p {
+  font-size: 12px;
+  color: #9ca3af;
+}
+
+/* MENU */
+.menu {
+  list-style: none;
+  padding: 20px 0;
+}
+
+.menu li {
+  position: relative;
+}
+
+.menu a {
+  display: block;
+  color: #d1d5db;
+  padding: 12px 25px;
+  text-decoration: none;
+  font-size: 15px;
+  transition: 0.3s;
+}
+
+.menu a:hover,
+.menu a.active {
+  background: #374151;
+  color: #fff;
+}
+
+/* DROPDOWN MENU */
+.dropdown .dropdown-menu {
+  background: #2d3748;
+  overflow: hidden;
+  max-height: 0;
+  transition: max-height 0.3s ease;
+}
+
+.dropdown.open .dropdown-menu {
+  display: block;
+}
+
+.dropdown-menu a {
+  font-size: 14px;
+  padding: 10px 35px;
+  color: #cbd5e1;
+}
+
+.dropdown-menu a:hover {
+  background: #4b5563;
+  color: #fff;
+}
+
+/* LOGOUT BUTTON */
+.logout-btn {
+  display: block;
+  margin: 20px auto;
+  width: 80%;
+  text-align: center;
+  padding: 10px;
+  border-radius: 6px;
+  background: #ef4444;
+  color: white;
+  text-decoration: none;
+  transition: 0.3s;
+  font-weight: 500;
+}
+
+.logout-btn:hover {
+  background: #dc2626;
+}
+
+/* MAIN CONTENT */
+.main-content {
+  margin-left: 240px;
+  width: calc(100% - 240px);
+  padding: 40px;
+}
+
+/* TOPBAR */
+.topbar {
+  border-bottom: 1px solid #e5e7eb;
+  margin-bottom: 30px;
+  padding-bottom: 10px;
+}
+
+.topbar h1 {
+  font-size: 26px;
+  font-weight: 600;
+  color: #111827;
+}
+
+.topbar p {
+  color: #6b7280;
+  margin-top: 5px;
+}
+
+/* TABLE SECTION */
+.table-container {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+  overflow-x: auto;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 600px;
+}
+
+.data-table thead {
+  background: #2563eb;
+  color: white;
+}
+
+.data-table th,
+.data-table td {
+  padding: 14px 16px;
+  text-align: left;
+}
+
+.data-table tbody tr:nth-child(even) {
+  background: #f9fafb;
+}
+
+.data-table tbody tr:hover {
+  background: #e0e7ff;
+}
+
+/* BUTTON SPACING FIX */
+.data-table td a {
+  display: inline-block;
+  margin-right: 10px;
+  margin-bottom: 5px;
+}
+
+.edit-btn,
+.delete-btn {
+  padding: 7px 14px;
+  border-radius: 6px;
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+.edit-btn {
+  background: #22c55e;
+}
+
+.edit-btn:hover {
+  background: #16a34a;
+}
+
+.delete-btn {
+  background: #ef4444;
+}
+
+.delete-btn:hover {
+  background: #dc2626;
+}
+/* BUTTON SPACING FIX */
+.data-table td a {
+  display: inline-block;
+  margin-right: 10px;
+  margin-bottom: 5px;
+}
+
+.edit-btn,
+.delete-btn {
+  padding: 7px 14px;
+  border-radius: 6px;
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+.edit-btn {
+  background: #22c55e;
+}
+
+.edit-btn:hover {
+  background: #16a34a;
+}
+
+.delete-btn {
+  background: #ef4444;
+}
+
+.delete-btn:hover {
+  background: #dc2626;
+}
+
+
+.no-data {
+  text-align: center;
+  padding: 20px;
+  color: #6b7280;
+}

@@ -1,0 +1,41 @@
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: #fafafa;
+  padding: 40px;
+}
+
+h1 {
+  text-align: center;
+  color: #c75b7a;
+  margin-bottom: 30px;
+}
+
+.cart-table {
+  width: 80%;
+  margin: 0 auto;
+  border-collapse: collapse;
+  background: white;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.cart-table th,
+.cart-table td {
+  padding: 15px;
+  text-align: center;
+  border-bottom: 1px solid #eee;
+}
+
+.cart-table th {
+  background-color: #c75b7a;
+  color: white;
+}
+
+.total {
+  text-align: center;
+  margin-top: 20px;
+  color: #333;
+  font-weight: 600;
+}
+

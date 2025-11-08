@@ -1,0 +1,139 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>View Products | Dhruva Drapes</title>
+  <link rel="stylesheet" href="{% static 'css/view_category.css' %}">
+  <style>
+    .product-img {
+      width: 60px;
+      height: 60px;
+      object-fit: cover;
+      border-radius: 6px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="logo">
+      <h2>Dhruva Drapes</h2>
+      <p>Admin Panel</p>
+    </div>
+
+    <ul class="menu">
+      <li><a href="{% url 'admindashboard' %}">🏠 Dashboard</a></li>
+
+      <!-- Products Dropdown -->
+      <li class="dropdown open">
+        <a href="#" class="dropdown-toggle">🛍️ Products ▾</a>
+        <ul class="dropdown-menu" style="max-height: 200px;">
+          <li><a href="{% url 'add_product' %}">Add Product</a></li>
+          <li><a href="#" class="active">View Products</a></li>
+        </ul>
+      </li>
+
+      <!-- Category Dropdown -->
+      <li class="dropdown">
+        <a href="#" class="dropdown-toggle">📦 Categories ▾</a>
+        <ul class="dropdown-menu">
+          <li><a href="{% url 'add_category' %}">Add Category</a></li>
+          <li><a href="{% url 'view_category' %}">View Categories</a></li>
+        </ul>
+      </li>
+
+      <!-- Subcategory Dropdown -->
+      <li class="dropdown">
+        <a href="#" class="dropdown-toggle">📂 Subcategories ▾</a>
+        <ul class="dropdown-menu">
+          <li><a href="{% url 'add_subcategory' %}">Add Subcategory</a></li>
+          <li><a href="{% url 'view_subcategory' %}">View Subcategories</a></li>
+        </ul>
+      </li>
+    </ul>
+
+    <a href="/adminlogout/" class="logout-btn">🚪 Logout</a>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <header class="topbar">
+      <h1>🛍️ View Products</h1>
+      <p>Manage and edit your store products here.</p>
+    </header>
+
+    <section class="table-section">
+      <div class="table-container">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Image</th>
+              <th>Product Name</th>
+              <th>Category</th>
+              <th>Subcategory</th>
+              <th>Price</th>
+              <th>Published On</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for product in products %}
+            <tr>
+              <td>{{ forloop.counter }}</td>
+              <td>
+                {% if product.image %}
+                  <img src="{{ product.image.url }}" alt="{{ product.name }}" class="product-img">
+                {% else %}
+                  <span>No Image</span>
+                {% endif %}
+              </td>
+              <td>{{ product.name }}</td>
+              <td>{{ product.category.name }}</td>
+              <td>{{ product.subcategory.name }}</td>
+              <td>₹{{ product.price }}</td>
+              <td>{{ product.pub_date }}</td>
+              <td>
+                <a href="#" class="edit-btn">Edit</a>
+                <a href="#" class="delete-btn">Delete</a>
+              </td>
+            </tr>
+            {% empty %}
+            <tr>
+              <td colspan="8" class="no-data">No products found.</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Smooth dropdown toggle
+    document.querySelectorAll('.dropdown-toggle').forEach(toggle => {
+      toggle.addEventListener('click', e => {
+        e.preventDefault();
+        const parent = toggle.parentElement;
+        const menu = parent.querySelector('.dropdown-menu');
+
+        document.querySelectorAll('.dropdown').forEach(d => {
+          if (d !== parent) d.classList.remove('open');
+        });
+
+        parent.classList.toggle('open');
+        if (parent.classList.contains('open')) {
+          menu.style.maxHeight = menu.scrollHeight + "px";
+        } else {
+          menu.style.maxHeight = null;
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>

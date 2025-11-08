@@ -1,0 +1,185 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>View Products | Dhruva Drapes</title>
+  <link rel="stylesheet" href="{% static 'css/view_category.css' %}">
+  <style>
+    /* FIX: Ensure Actions column has enough width and spacing */
+    .data-table th:last-child,
+    .data-table td:last-child {
+      min-width: 160px;
+      /* gives enough room for both buttons */
+      white-space: nowrap;
+      /* prevents wrapping */
+    }
+
+    .data-table td a {
+      display: inline-block;
+      margin-right: 12px;
+      vertical-align: middle;
+    }
+
+    .edit-btn,
+    .delete-btn {
+      padding: 6px 12px;
+      border-radius: 6px;
+      color: white;
+      text-decoration: none;
+      font-size: 14px;
+      transition: 0.3s ease;
+    }
+
+    .edit-btn {
+      background: #22c55e;
+    }
+
+    .edit-btn:hover {
+      background: #16a34a;
+    }
+
+    .delete-btn {
+      background: #ef4444;
+    }
+
+    .delete-btn:hover {
+      background: #dc2626;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="logo">
+      <h2>Dhruva Drapes</h2>
+      <p>Admin Panel</p>
+    </div>
+
+    <ul class="menu">
+      <li><a href="{% url 'admindashboard' %}">🏠 Dashboard</a></li>
+
+      <!-- Products Dropdown -->
+      <li class="dropdown open">
+        <a href="#" class="dropdown-toggle">🛍️ Products ▾</a>
+        <ul class="dropdown-menu">
+          <li><a href="{% url 'add_product' %}">Add Product</a></li>
+          <li><a href="{% url 'view_products' %}" class="active">View Products</a></li>
+        </ul>
+      </li>
+
+      <!-- Category Dropdown -->
+      <li class="dropdown">
+        <a href="#" class="dropdown-toggle">📦 Categories ▾</a>
+        <ul class="dropdown-menu">
+          <li><a href="{% url 'add_category' %}">Add Category</a></li>
+          <li><a href="{% url 'view_category' %}">View Categories</a></li>
+        </ul>
+      </li>
+
+      <!-- Subcategory Dropdown -->
+      <li class="dropdown">
+        <a href="#" class="dropdown-toggle">📂 Subcategories ▾</a>
+        <ul class="dropdown-menu">
+          <li><a href="{% url 'add_subcategory' %}">Add Subcategory</a></li>
+          <li><a href="{% url 'view_subcategory' %}">View Subcategories</a></li>
+        </ul>
+      </li>
+      <!-- Orders Dropdown -->
+      <li class="dropdown">
+        <a href="#" class="dropdown-toggle">📦 Orders ▾</a>
+        <ul class="dropdown-menu">
+          <li><a href="{% url 'admin_orders' %}">View Orders</a></li>
+        </ul>
+      </li>
+    </ul>
+
+    <a href="/adminlogout/" class="logout-btn">🚪 Logout</a>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <header class="topbar">
+      <h1>🛍️ View Products</h1>
+      <p>Manage and edit your store products here.</p>
+    </header>
+
+    <section class="table-section">
+      <div class="table-container">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Image</th>
+              <th>Product Name</th>
+              <th>Category</th>
+              <th>Subcategory</th>
+              <th>Price (₹)</th>
+              <th>Description</th>
+              <th>Published Date</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for product in products %}
+            <tr>
+              <td>{{ forloop.counter }}</td>
+              <td>
+                {% if product.image %}
+                <img src="{{ product.image.url }}" alt="{{ product.name }}"
+                  style="width:60px; height:60px; object-fit:cover; border-radius:6px;">
+                {% else %}
+                <span style="color:#9ca3af;">No Image</span>
+                {% endif %}
+              </td>
+              <td>{{ product.name }}</td>
+              <td>{{ product.category.name }}</td>
+              <td>{{ product.subcategory.name }}</td>
+              <td>₹{{ product.price }}</td>
+              <td>{{ product.description|truncatewords:10 }}</td>
+              <td>{{ product.pub_date }}</td>
+              <td>
+                <a href="{% url 'edit_product' product.id %}" class="edit-btn">Edit</a>
+                <a href="{% url 'delete_product' product.id %}" class="delete-btn">Delete</a>
+              </td>
+            </tr>
+            {% empty %}
+            <tr>
+              <td colspan="9" class="no-data">No products found.</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Sidebar Dropdown
+    document.querySelectorAll('.dropdown-toggle').forEach(toggle => {
+      toggle.addEventListener('click', e => {
+        e.preventDefault();
+        const parent = toggle.parentElement;
+        const menu = parent.querySelector('.dropdown-menu');
+
+        document.querySelectorAll('.dropdown').forEach(d => {
+          if (d !== parent) d.classList.remove('open');
+        });
+
+        parent.classList.toggle('open');
+        if (parent.classList.contains('open')) {
+          menu.style.maxHeight = menu.scrollHeight + "px";
+        } else {
+          menu.style.maxHeight = null;
+        }
+      });
+    });
+  </script>
+
+</body>
+
+</html>

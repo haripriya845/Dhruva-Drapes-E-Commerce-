@@ -1,0 +1,67 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Profile</title>
+  <link rel="stylesheet" href="{% static 'css/profile_view.css' %}">
+  <style>
+    .btn-delete {
+      background-color: red;
+      color: white;
+      border: none;
+      padding: 5px 10px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <h2>User Panel</h2>
+    <a href="{% url 'user_dashboard' %}">🏠 Dashboard</a>
+    <a href="{% url 'profile_view' %}" class="active">👤 Profile</a>
+    <a href="{% url 'user_orders' %}">🛒 Orders</a>
+    <a href="{% url 'user_logout' %}">🚪 Logout</a>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <h1>My Profile</h1>
+
+    <div class="profile-card">
+      <div class="profile-header">
+        <div class="avatar">{{ details.name|first|upper }}</div>
+        <div>
+          <h2>{{ details.name }}</h2>
+          <p>@{{ details.username }}</p>
+          <p class="joined">Joined on {{ details.date_joined|date:"F d, Y" }}</p>
+        </div>
+      </div>
+
+      <div class="profile-details">
+        <h3>Personal Information</h3>
+        <div class="detail-row"><span>Email:</span><p>{{ details.email }}</p></div>
+        <div class="detail-row"><span>Phone:</span><p>{{ details.phone|default:"-" }}</p></div>
+        <div class="detail-row"><span>Password:</span><p>{{details.password}}</p></div>
+
+        <h3>Address Information</h3>
+        <div class="detail-row"><span>Address:</span><p>{{ details.address|default:"-" }}</p></div>
+        <div class="detail-row"><span>City:</span><p>{{ details.city|default:"-" }}</p></div>
+        <div class="detail-row"><span>State:</span><p>{{ details.state|default:"-" }}</p></div>
+        <div class="detail-row"><span>Pincode:</span><p>{{ details.pincode|default:"-" }}</p></div>
+        <div class="detail-row"><span>Country:</span><p>{{ details.country }}</p></div>
+      </div>
+
+      <div class="actions">
+        <a href="{% url 'edit_profile' %}" class="btn-edit">✏️ Edit Profile</a>
+        <!-- <a href="{% url 'user_delete' %}" class="btn-delete">Delete account</a> -->
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

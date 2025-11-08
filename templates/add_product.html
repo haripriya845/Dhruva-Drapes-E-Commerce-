@@ -1,0 +1,171 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add Product | Dhruva Drapes</title>
+  <link rel="stylesheet" href="{% static 'css/add_product.css' %}">
+</head>
+
+<body>
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="logo">
+      <h2>Dhruva Drapes</h2>
+      <p>Admin Panel</p>
+    </div>
+
+    <ul class="menu">
+      <li><a href="{% url 'admindashboard' %}">🏠 Dashboard</a></li>
+
+      <!-- Products Dropdown -->
+      <li class="dropdown open">
+        <a href="#" class="dropdown-toggle">🛍️ Products ▾</a>
+        <ul class="dropdown-menu" style="max-height: 200px;">
+          <li><a href="{% url 'add_product' %}" class="active">Add Product</a></li>
+          <li><a href="{% url 'view_products' %}">View Products</a></li>
+        </ul>
+      </li>
+
+      <!-- Category Dropdown -->
+      <li class="dropdown">
+        <a href="#" class="dropdown-toggle">📦 Categories ▾</a>
+        <ul class="dropdown-menu">
+          <li><a href="{% url 'add_category' %}">Add Category</a></li>
+          <li><a href="{% url 'view_category' %}">View Categories</a></li>
+        </ul>
+      </li>
+
+      <!-- Subcategory Dropdown -->
+      <li class="dropdown">
+        <a href="#" class="dropdown-toggle">📂 Subcategories ▾</a>
+        <ul class="dropdown-menu">
+          <li><a href="{% url 'add_subcategory' %}">Add Subcategory</a></li>
+          <li><a href="{% url 'view_subcategory' %}">View Subcategories</a></li>
+        </ul>
+      </li>
+      <!-- Orders Dropdown -->
+      <li class="dropdown">
+        <a href="#" class="dropdown-toggle">📦 Orders ▾</a>
+        <ul class="dropdown-menu">
+          <li><a href="{% url 'admin_orders' %}">View Orders</a></li>
+        </ul>
+      </li>
+    </ul>
+
+    <a href="/adminlogout/" class="logout-btn">🚪 Logout</a>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <header class="topbar">
+      <h1>🛍️ Add New Product</h1>
+      <p>Fill in the product details below to add it to your store.</p>
+    </header>
+    {% if messages %}
+    {% for message in messages %}
+    <p class="alert">{{ message }}</p>
+    {% endfor %}
+    {% endif %}
+
+    <section class="form-section">
+      <div class="form-container">
+        <form action="{% url 'add_product' %}" method="POST" enctype="multipart/form-data">
+          {% csrf_token %}
+
+          <div class="form-group">
+            <label for="name">Product Name</label>
+            <input type="text" id="name" name="name" placeholder="Enter product name" required>
+          </div>
+
+          <div class="form-group">
+            <label for="category">Select Category</label>
+            <select name="category" id="category" required>
+              <option value="">-- Select Category --</option>
+              {% for cat in categories %}
+              <option value="{{ cat.id }}">{{ cat.name }}</option>
+              {% endfor %}
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="subcategory">Select Subcategory</label>
+            <select name="subcategory" id="subcategory" required>
+              <option value="">-- Select Subcategory --</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="price">Price</label>
+            <input type="number" id="price" name="price" step="0.01" placeholder="Enter price" required>
+          </div>
+
+          <div class="form-group">
+            <label for="description">Description</label>
+            <textarea id="description" name="description" rows="4" placeholder="Enter product description"
+              required></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="image">Upload Image</label>
+            <input type="file" id="image" name="image" accept="image/*" required>
+          </div>
+
+          <button type="submit" class="btn">Add Product</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Sidebar dropdown toggle
+    document.querySelectorAll('.dropdown-toggle').forEach(toggle => {
+      toggle.addEventListener('click', e => {
+        e.preventDefault();
+        const parent = toggle.parentElement;
+        const menu = parent.querySelector('.dropdown-menu');
+
+        document.querySelectorAll('.dropdown').forEach(d => {
+          if (d !== parent) d.classList.remove('open');
+        });
+
+        parent.classList.toggle('open');
+        if (parent.classList.contains('open')) {
+          menu.style.maxHeight = menu.scrollHeight + "px";
+        } else {
+          menu.style.maxHeight = null;
+        }
+      });
+    });
+
+    // Dynamic Subcategory Loader
+    document.addEventListener('DOMContentLoaded', function () {
+      const categorySelect = document.getElementById('category');
+      const subcategorySelect = document.getElementById('subcategory');
+
+      categorySelect.addEventListener('change', function () {
+        const categoryId = this.value;
+        subcategorySelect.innerHTML = '<option value="">-- Select Subcategory --</option>';
+
+        if (categoryId) {
+          fetch(`/get_subcategories/${categoryId}/`)
+            .then(response => response.json())
+            .then(data => {
+              data.subcategories.forEach(sub => {
+                const option = document.createElement('option');
+                option.value = sub.id;
+                option.textContent = sub.name;
+                subcategorySelect.appendChild(option);
+              });
+            });
+        }
+      });
+    });
+  </script>
+
+</body>
+
+</html>

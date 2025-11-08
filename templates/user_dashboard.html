@@ -1,0 +1,42 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Dashboard | Dhruva Drapes</title>
+  <link rel="stylesheet" href="{% static 'css/user_dashboard.css' %}">
+</head>
+
+<body>
+
+  <div class="dashboard-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="logo">
+        <h2>Dhruva Drapes</h2>
+      </div>
+
+      <ul class="sidebar-menu">
+        <li><a href="{% url 'index' %}">Home</a></li>
+        <li><a href="{% url 'profile_view' %}">👤 Profile</a></li>
+        <li><a href="{% url 'user_orders' %}">🛍️ Orders</a></li>
+        <li><a href="{% url 'user_logout' %}" class="logout-btn">🚪 Logout</a></li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="content-area">
+      <div class="dashboard-card">
+        <h2>Welcome, {{ name }}</h2>
+        <p>Your user ID: <strong>{{ id }}</strong></p>
+        <p>Manage your profile, track your orders, and update your information from the sidebar.</p>
+      </div>
+    </main>
+
+  </div>
+
+</body>
+</html>

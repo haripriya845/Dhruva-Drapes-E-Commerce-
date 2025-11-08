@@ -1,0 +1,120 @@
+/* Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300;400;500&display=swap');
+
+/* Section Title */
+.product-list-section {
+  margin-top: 70px;
+  text-align: center;
+}
+
+.product-list-section h2 {
+  font-family: 'Playfair Display', serif;
+  color: #b03060;
+  font-size: 1.9rem;
+  margin-bottom: 40px;
+  position: relative;
+}
+
+.product-list-section h2::after {
+  content: "";
+  display: block;
+  width: 80px;
+  height: 3px;
+  background: linear-gradient(135deg, #f9a1bc, #e75480);
+  margin: 8px auto 0;
+  border-radius: 2px;
+}
+
+/* Product Grid */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 25px;
+  padding: 20px;
+  justify-items: center;
+}
+
+/* Product Card */
+.product-card {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 6px 16px rgba(255, 192, 203, 0.3);
+  text-decoration: none;
+  color: #4a2c2a;
+  width: 100%;
+  max-width: 250px;
+  overflow: hidden;
+  text-align: center;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.product-card img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  border-bottom: 2px solid #f9a1bc;
+  transition: transform 0.3s ease;
+}
+
+.product-card:hover img {
+  transform: scale(1.05);
+}
+
+.product-card h4 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem;
+  color: #b03060;
+  margin: 15px 0 5px;
+}
+
+.product-card .price {
+  font-weight: 500;
+  color: #4a2c2a;
+  font-size: 1rem;
+  margin-bottom: 15px;
+}
+
+.product-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 25px rgba(231, 84, 128, 0.35);
+}
+
+/* Empty Products */
+.no-products {
+  text-align: center;
+  color: #888;
+  grid-column: 1 / -1;
+  font-size: 1.1rem;
+  margin-top: 30px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .product-card img {
+    height: 220px;
+  }
+
+  .product-card h4 {
+    font-size: 1.1rem;
+  }
+
+  .product-list-section h2 {
+    font-size: 1.7rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .product-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+  }
+
+  .product-card {
+    max-width: 180px;
+  }
+
+  .product-card img {
+    height: 180px;
+  }
+}

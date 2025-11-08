@@ -1,0 +1,31 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>{{ subcategory.name }} - Dhruva Drapes</title>
+    <link rel="stylesheet" href="{% static 'css/view_products_by_subcategory.css' %}">
+    
+</head>
+
+<body>
+    <header>
+        <h1>{{ subcategory.name }}</h1>
+    </header>
+
+    <div class="product-grid">
+        {% for product in products %}
+        <a href="{% url 'product_detail' product.id %}" class="product-card">
+
+            <img src="{{ product.image.url }}" alt="{{ product.name }}">
+            <h3>{{ product.name }}</h3>
+            <p>₹{{ product.price }}</p>
+        </a>
+        {% empty %}
+        <p>No products found in this subcategory.</p>
+        {% endfor %}
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,129 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add Category | Admin Panel</title>
+  <link rel="stylesheet" href="{% static 'css/admindashboard.css' %}">
+  <link rel="stylesheet" href="{% static 'css/add_category.css' %}">
+  <link rel="stylesheet" href="{% static 'css/messages.css' %}">
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="logo">
+      <h2>Dhruva Drapes</h2>
+      <p>Admin Panel</p>
+    </div>
+
+    <ul class="menu">
+      <li><a href="{% url 'admindashboard' %}">🏠 Dashboard</a></li>
+
+      <!-- Products Dropdown -->
+      <li class="dropdown">
+        <a href="#" class="dropdown-toggle">🛍️ Products ▾</a>
+        <ul class="dropdown-menu">
+          <li><a href="{%url 'add_product'%}">Add Product</a></li>
+          <li><a href="">View Products</a></li>
+        </ul>
+      </li>
+
+      <!-- Categories Dropdown -->
+      <li class="dropdown open">
+        <a href="#" class="dropdown-toggle active">📦 Categories ▾</a>
+        <ul class="dropdown-menu" style="max-height: 200px;">
+          <li><a href="{% url 'add_category' %}" class="active">Add Category</a></li>
+          <li><a href="{%url 'view_category'%}">View Categories</a></li>
+        </ul>
+      </li>
+
+      <!-- Subcategories Dropdown -->
+      <li class="dropdown">
+        <a href="#" class="dropdown-toggle">📂 Subcategories ▾</a>
+        <ul class="dropdown-menu">
+          <li><a href="{%url 'add_subcategory'%}">Add Subcategory</a></li>
+          <li><a href="">View Subcategories</a></li>
+        </ul>
+      </li>
+      <!-- Orders Dropdown -->
+      <li class="dropdown">
+        <a href="#" class="dropdown-toggle">📦 Orders ▾</a>
+        <ul class="dropdown-menu">
+          <li><a href="{% url 'admin_orders' %}">View Orders</a></li>
+        </ul>
+      </li>
+    </ul>
+
+    <a href="/adminlogout/" class="logout-btn">🚪 Logout</a>
+  </aside>
+{% if messages %}
+  <div class="message-container">
+    {% for message in messages %}
+      <div class="alert {{ message.tags }}">
+        {{ message }}
+      </div>
+    {% endfor %}
+  </div>
+{% endif %}
+  <!-- Main Content -->
+  <main class="main-content">
+    <header class="topbar">
+      <div>
+        <h1>Edit Category 📦</h1>
+        <p>Fill out the form below to Edit category.</p>
+      </div>
+    </header>
+{% if messages %}
+  <div class="message-container">
+    {% for message in messages %}
+      <div class="alert {{ message.tags }}">
+        {{ message }}
+      </div>
+    {% endfor %}
+  </div>
+{% endif %}
+    <section class="form-section">
+      <div class="form-card">
+        <form method="POST" enctype="multipart/form-data">
+          {% csrf_token %}
+          <div class="form-group">
+            <label for="name">Category Name</label>
+            <input type="text" id="name" name="name" placeholder="Enter category name" value="{{ category.name }}" required>
+          </div>
+
+         
+
+          <button type="submit" class="btn">Edit Category</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Smooth dropdown toggle
+    document.querySelectorAll('.dropdown-toggle').forEach(toggle => {
+      toggle.addEventListener('click', e => {
+        e.preventDefault();
+        const parent = toggle.parentElement;
+        const menu = parent.querySelector('.dropdown-menu');
+
+        // close others first
+        document.querySelectorAll('.dropdown').forEach(d => {
+          if (d !== parent) d.classList.remove('open');
+        });
+
+        parent.classList.toggle('open');
+
+        if (parent.classList.contains('open')) {
+          menu.style.maxHeight = menu.scrollHeight + "px";
+        } else {
+          menu.style.maxHeight = null;
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>

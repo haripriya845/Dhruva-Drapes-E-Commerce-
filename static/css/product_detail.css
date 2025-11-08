@@ -1,0 +1,133 @@
+/* Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300;400;500&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: #fff7f9;
+  color: #4a2c2a;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 40px;
+}
+
+/* Product Container */
+.product-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: 0 8px 20px rgba(255, 182, 193, 0.3);
+  overflow: hidden;
+  max-width: 1000px;
+  width: 100%;
+  transition: all 0.3s ease;
+}
+
+.product-container:hover {
+  transform: scale(1.01);
+}
+
+/* Product Image */
+.product-image {
+  flex: 1 1 45%;
+  background-color: #fff0f5;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+}
+
+.product-image img {
+  width: 100%;
+  max-width: 400px;
+  border-radius: 16px;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s ease;
+}
+
+.product-image img:hover {
+  transform: scale(1.05);
+}
+
+/* Product Details */
+.product-details {
+  flex: 1 1 55%;
+  padding: 40px;
+}
+
+.product-details h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  color: #b03060;
+  margin-bottom: 15px;
+}
+
+.product-details p {
+  font-size: 1rem;
+  margin-bottom: 12px;
+  line-height: 1.6;
+}
+
+.price {
+  font-size: 1.4rem;
+  color: #e75480;
+  font-weight: 600;
+  margin-top: 10px;
+}
+
+.pub-date {
+  font-size: 0.9rem;
+  color: #888;
+}
+
+/* Buttons */
+.buttons {
+  margin-top: 25px;
+  display: flex;
+  gap: 15px;
+}
+
+.buttons a {
+  display: inline-block;
+  text-decoration: none;
+  background: linear-gradient(135deg, #f9a1bc, #e75480);
+  color: #fff;
+  padding: 12px 25px;
+  border-radius: 25px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 10px rgba(231, 84, 128, 0.3);
+}
+
+.buttons a:hover {
+  background: linear-gradient(135deg, #e75480, #c71585);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(231, 84, 128, 0.4);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .product-container {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .product-image, .product-details {
+    flex: 1 1 100%;
+    padding: 25px;
+  }
+
+  .product-details h2 {
+    font-size: 1.6rem;
+  }
+}

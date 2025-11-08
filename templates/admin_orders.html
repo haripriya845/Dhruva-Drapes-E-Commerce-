@@ -1,0 +1,140 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Orders | Dhruva Drapes</title>
+  <link rel="stylesheet" href="{% static 'css/admindashboard.css' %}">
+  <link rel="stylesheet" href="{% static 'css/admin_orders.css' %}">
+  <link rel="stylesheet" href="{% static 'css/messages.css' %}">
+</head>
+
+<body>
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="logo">
+      <h2>Dhruva Drapes</h2>
+      <p>Admin Panel</p>
+    </div>
+
+    <ul class="menu">
+      <li><a href="{% url 'admindashboard' %}">🏠 Dashboard</a></li>
+
+      <li class="dropdown">
+        <a href="#" class="dropdown-toggle">🛍️ Products ▾</a>
+        <ul class="dropdown-menu">
+          <li><a href="{% url 'add_product' %}">Add Product</a></li>
+          <li><a href="{% url 'view_products' %}">View Products</a></li>
+        </ul>
+      </li>
+
+      <li class="dropdown">
+        <a href="#" class="dropdown-toggle">📦 Categories ▾</a>
+        <ul class="dropdown-menu">
+          <li><a href="{% url 'add_category' %}">Add Category</a></li>
+          <li><a href="{% url 'view_category' %}">View Categories</a></li>
+        </ul>
+      </li>
+
+      <li class="dropdown">
+        <a href="#" class="dropdown-toggle">📂 Subcategories ▾</a>
+        <ul class="dropdown-menu">
+          <li><a href="{% url 'add_subcategory' %}">Add Subcategory</a></li>
+          <li><a href="{% url 'view_subcategory' %}">View Subcategories</a></li>
+        </ul>
+      </li>
+
+      <!-- Orders -->
+      <li class="dropdown open">
+        <a href="#" class="dropdown-toggle active">📦 Orders ▾</a>
+        <ul class="dropdown-menu" style="max-height: 200px;">
+          <li><a href="{% url 'admin_orders' %}" class="active">View Orders</a></li>
+        </ul>
+      </li>
+    </ul>
+
+    <a href="/adminlogout/" class="logout-btn">🚪 Logout</a>
+  </aside>
+  {% if messages %}
+  <div class="message-container">
+    {% for message in messages %}
+      <div class="alert {{ message.tags }}">
+        {{ message }}
+      </div>
+    {% endfor %}
+  </div>
+{% endif %}
+  <!-- Main Content -->
+  <main class="main-content">
+    <header class="topbar">
+      <h1>All Orders</h1>
+      <p>Manage customer orders easily</p>
+    </header>
+
+    <table class="orders-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>User</th>
+          <th>Email</th>
+          <th>Total</th>
+          <th>Status</th>
+          <th>Ordered On</th>
+          <th>Update</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for order in orders %}
+        <tr>
+          <td>#{{ order.id }}</td>
+          <td>{{ order.user.username }}</td>
+          <td>{{ order.user.email }}</td>
+          <td>₹{{ order.total_price }}</td>
+          <td>
+            <form method="post" action="{% url 'admin_orders' %}">
+              {% csrf_token %}
+              <input type="hidden" name="order_id" value="{{ order.id }}">
+              <select name="status">
+                <option value="Pending" {% if order.status == 'Order Placed' %}selected{% endif %}>Order Placed</option>
+                <option value="Shipped" {% if order.status == 'Shipped' %}selected{% endif %}>Shipped</option>
+                <option value="Delivered" {% if order.status == 'Delivered' %}selected{% endif %}>Delivered</option>
+                <option value="Cancelled" {% if order.status == 'Cancelled' %}selected{% endif %}>Cancelled</option>
+              </select>
+          </td>
+          <td>{{ order.ordered_at|date:"M d, Y H:i" }}</td>
+          <td>
+              <button type="submit" class="update-btn">Save</button>
+            </form>
+          </td>
+          <td>
+            <a href="{% url 'admin_order_details' order.id %}" class="view-btn">View</a>
+          </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="7" style="text-align:center;">No orders found</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </main>
+
+  <script>
+    document.querySelectorAll('.dropdown-toggle').forEach(toggle => {
+      toggle.addEventListener('click', e => {
+        e.preventDefault();
+        const parent = toggle.parentElement;
+        const menu = parent.querySelector('.dropdown-menu');
+        document.querySelectorAll('.dropdown').forEach(d => {
+          if (d !== parent) d.classList.remove('open');
+        });
+        parent.classList.toggle('open');
+        menu.style.maxHeight = parent.classList.contains('open') ? menu.scrollHeight + "px" : null;
+      });
+    });
+  </script>
+
+</body>
+</html>

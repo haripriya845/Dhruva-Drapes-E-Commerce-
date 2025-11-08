@@ -1,0 +1,144 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f5f6fa;
+    margin: 0;
+    padding: 20px;
+    color: #333;
+}
+
+.invoice-container {
+    max-width: 800px;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 0 12px rgba(0, 0, 0, 0.1);
+    padding: 30px;
+}
+
+.invoice-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.shop-info h1 {
+    color: #222;
+    font-size: 24px;
+    margin: 0;
+}
+
+.shop-info p {
+    margin: 3px 0;
+    font-size: 14px;
+    color: #555;
+}
+
+.invoice-info {
+    text-align: right;
+}
+
+.invoice-info h2 {
+    margin: 0 0 10px;
+    font-size: 22px;
+    color: #444;
+}
+
+hr {
+    border: none;
+    border-top: 1px solid #ccc;
+    margin: 20px 0;
+}
+
+.billing-info h3,
+.order-items h3 {
+    color: #222;
+    margin-bottom: 10px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+thead {
+    background: #222;
+    color: #fff;
+}
+
+th, td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+tfoot td {
+    border-top: 2px solid #222;
+}
+
+tfoot .grand-total td {
+    background: #fafafa;
+    font-size: 16px;
+}
+
+.right {
+    text-align: right;
+}
+
+.footer-note {
+    text-align: center;
+    margin-top: 30px;
+    font-size: 14px;
+    color: #666;
+}
+
+.footer-note a {
+    color: #007bff;
+    text-decoration: none;
+}
+
+.footer-note a:hover {
+    text-decoration: underline;
+}
+
+.print-btn {
+    display: block;
+    margin: 20px auto 0;
+    padding: 10px 25px;
+    font-size: 16px;
+    background-color: #007bff;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.print-btn:hover {
+    background-color: #0056b3;
+}
+
+/* 🖨️ Hide the print button when printing */
+@media print {
+    .print-btn {
+        display: none;
+    }
+
+    body {
+        background: #fff;
+        padding: 0;
+    }
+
+    .invoice-container {
+        box-shadow: none;
+        border: none;
+        margin: 0;
+        padding: 0;
+    }
+    .print-btn{
+        display: none;
+    }
+    .back-btn{
+        display: none;
+    }
+}

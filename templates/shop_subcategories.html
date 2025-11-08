@@ -1,0 +1,96 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>{{ category.name }} - Dhruva Drapes</title>
+  <link rel="stylesheet" href="{% static 'css/shop_subcategory.css' %}">
+  <link rel="stylesheet" href="{% static 'css/category_product_list.css' %}">
+</head>
+<style>
+  /* Navbar (same theme as index) */
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 60px;
+  background: rgba(255, 236, 240, 0.25);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+  z-index: 10;
+}
+
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: #a71d44;
+}
+
+nav ul {
+  display: flex;
+  gap: 30px;
+  list-style: none;
+}
+
+nav ul li a {
+  text-decoration: none;
+  color: #a71d44;
+  font-weight: 500;
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+nav ul li a:hover {
+  color: #c94668;
+}
+</style>
+
+<body>
+  <nav>
+    <div class="logo">Dhruva Drapes</div>
+    <ul>
+      <li><a href="{% url 'index' %}">Home</a></li>
+    </ul>
+  </nav>
+  <header>
+    <h1>{{ category.name }}</h1>
+  </header>
+
+  <section class="subcategory-section">
+    <h2>Explore Subcategories</h2>
+    <div class="subcategory-container">
+      {% for sub in subcategories %}
+      <a href="{% url 'subcategory_products' sub.id %}" class="subcategory-card">
+        <h3>{{ sub.name }}</h3>
+      </a>
+      {% empty %}
+      <p>No subcategories found.</p>
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- 🛍 Product List Section -->
+  <section class="product-list-section">
+    <h2>Shop Products in {{ category.name }}</h2>
+    <div class="product-grid">
+      {% for product in category.product_set.all %}
+      <a href="{% url 'product_detail' product.id %}" class="product-card">
+        <img src="{{ product.image.url }}" alt="{{ product.name }}">
+        <h4>{{ product.name }}</h4>
+        <p class="price">₹{{ product.price }}</p>
+      </a>
+      {% empty %}
+      <p class="no-products">No products found in this category.</p>
+      {% endfor %}
+    </div>
+  </section>
+
+</body>
+
+</html>
